@@ -1,234 +1,324 @@
-<!DOCTYPE HTML>
-<html>
-  <head>
-    <!-- Google analytics tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-STGLQW4BJX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-STGLQW4BJX');
-    </script>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yan Shi, Ph.D. student at the University of Washington. Research in computer vision, AI agents, and intelligent transportation.">
+  <title>Yan Shi | University of Washington</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-STGLQW4BJX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-STGLQW4BJX');
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f8f4;
+      --ink: #172732;
+      --muted: #465864;
+      --accent: #245374;
+      --line: #cfd6d6;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
 
-    <!-- Title -->
-    <title>Yan Shi</title>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=1000">
+    *, *::before, *::after { box-sizing: border-box; }
 
-    <!-- Isotope JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js"></script>
-    <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 var(--sans);
+    }
 
-    <!-- Custom Style -->
-    <link rel="stylesheet" href="style.css">
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+    }
 
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
-    </style>
-  </head>
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 
-  <body id="body">
-    
+    .wrap {
+      width: min(70rem, calc(100% - 5rem));
+      margin-inline: auto;
+    }
 
-    <div id="main">
-      <div id="intro">
-        <div id="intro-text">
-          <h1>Yan Shi </h1>
-          <h2> <a href="#" id="toggleLink"></a> </h2>
-          
-          <!-- <audio id="myAudioPlayer" style="display:none;" controls>
-            <source src="media/pronounce.mp3" type="audio/mpeg">
-            Your browser does not support the audio element.
-          </audio> -->
-          <p>
-    I am a Ph.D. student in the <a href="http://www.uwstarlab.org/">StarLab</a> at the University of Washington, 
-    advised by <a href="https://www.ce.washington.edu/facultyfinder/yinhai-wang">Prof. Yinhai Wang</a>. 
-    My research interests lie in <b>computer vision, machine learning, and vision-language models (VLMs)</b>, 
-    with a particular focus on <b>spatio-temporal reasoning, multimodal perception, and intelligent transportation systems</b>. 
-    My work aims to advance <b>interpretable and reliable AI for transportation safety and mobility</b>.
-    <br><br>
-    Previously, I received my M.S. degree in Big Data from Tsinghua University in 2023, advised by Prof. Kai Zhang, 
-    and my B.S. degree in Computer Science from Shandong University in 2020.
-    <br><br>
-    I am open to collaboration opportunities at the intersection of <b>vision, language, and transportation AI</b>. 
-    Please feel free to reach out if you are interested in discussing research ideas.
-    <br><br>
-    Email: yanshi [AT] uw.edu / yanshiys [AT] outlook.com
-    <br><br>
-    <a href="https://scholar.google.com/citations?hl=en&user=r4AQUcEAAAAJ">Google Scholar</a>&nbsp;&nbsp;&nbsp;&nbsp;
-    <a href="https://www.linkedin.com/in/yan-shi-8044ba25a/">LinkedIn</a>
-</p>
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem 2rem;
+      padding-block: 1.55rem;
+      border-bottom: 1px solid var(--line);
+    }
 
-        </div>
-        <div id="intro-image">
-          <img src="media/images/main_page/yan.jpg">
+    .wordmark {
+      color: var(--ink);
+      font: 600 1.3rem var(--serif);
+      text-decoration: none;
+    }
+
+    nav, .profile-links, .paper-links {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.5rem;
+    }
+
+    nav a { color: var(--ink); font-size: 0.9rem; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 7vw, 6rem);
+      padding-block: clamp(3rem, 7vw, 5.6rem);
+    }
+
+    .hero h1, h2, h3 { font-family: var(--serif); }
+
+    .hero h1 {
+      margin: 0 0 0.7rem;
+      font-size: clamp(3.7rem, 8vw, 7rem);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -0.068em;
+    }
+
+    .affiliation {
+      margin: 0 0 1.35rem;
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 650;
+    }
+
+    .bio {
+      max-width: 58ch;
+      margin: 0 0 0.9rem;
+      color: var(--muted);
+    }
+
+    .profile-links { margin-top: 1.5rem; font-size: 0.94rem; font-weight: 650; }
+
+    .portrait {
+      padding: 0.55rem;
+      margin: 0;
+      background: #e8eeed;
+      border: 1px solid var(--line);
+      border-radius: 0.3rem;
+    }
+
+    .portrait img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0.13rem;
+    }
+
+    .section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+      gap: 1.3rem 2.7rem;
+      padding-block: 2.15rem 2.65rem;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 1rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+    }
+
+    .papers, .news { list-style: none; padding: 0; margin: 0; }
+
+    .paper {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 5.25rem;
+      gap: 0.65rem 1.5rem;
+      align-items: start;
+      padding-block: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .paper:first-child, .news li:first-child { padding-top: 0; }
+    .paper:last-child, .news li:last-child { padding-bottom: 0; border-bottom: 0; }
+
+    h3 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.16rem, 2.25vw, 1.42rem);
+      line-height: 1.25;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .authors, .venue {
+      margin: 0.25rem 0 0;
+      font-size: 0.89rem;
+      line-height: 1.55;
+    }
+
+    .authors { color: var(--muted); }
+    .authors strong { color: var(--ink); }
+    .venue { color: var(--accent); }
+
+    .paper-links {
+      align-items: flex-end;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.83rem;
+      font-weight: 650;
+    }
+
+    .news li {
+      display: grid;
+      grid-template-columns: 3.4rem minmax(0, 1fr);
+      gap: 0.75rem;
+      padding-block: 0.7rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    time { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .service { margin: 0; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.3rem;
+      padding-block: 1.4rem 2.1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 2.5rem); }
+      .hero { grid-template-columns: 1fr; }
+      .portrait { width: min(100%, 25rem); }
+      .section { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 460px) {
+      .site-header { flex-wrap: wrap; padding-block: 1.15rem; }
+      nav { gap: 0.4rem 1.15rem; }
+      .hero { padding-block: 2.5rem; }
+      .paper { grid-template-columns: 1fr; }
+      .paper-links { flex-direction: row; align-items: baseline; gap: 1rem; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="wrap site-header">
+    <a class="wordmark" href="#top">Yan Shi</a>
+    <nav aria-label="Main navigation">
+      <a href="#research">Research</a>
+      <a href="#news">News</a>
+      <a href="#service">Service</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <h1 id="name">Yan Shi</h1>
+        <p class="affiliation">Ph.D. student · University of Washington</p>
+        <p class="bio">I use computer vision to study how vehicles, pedestrians, and cyclists interact on the road. I’m especially interested in what we can learn by watching a traffic scene unfold over time.</p>
+        <p class="bio">I am a member of <a href="https://www.uwstarlab.org/">StarLab</a>, advised by <a href="https://www.ce.washington.edu/facultyfinder/yinhai-wang">Prof. Yinhai Wang</a>. I previously earned an M.S. in Big Data at Tsinghua University in 2023, advised by Prof. Kai Zhang, and a B.S. in Computer Science at Shandong University in 2020. I welcome research collaborations.</p>
+        <div class="profile-links">
+          <a href="mailto:yanshi@uw.edu">Email (UW)</a>
+          <a href="mailto:yanshiys@outlook.com">Email (Outlook)</a>
+          <a href="https://scholar.google.com/citations?user=r4AQUcEAAAAJ">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/yan-shi-8044ba25a/">LinkedIn</a>
         </div>
       </div>
+      <figure class="portrait">
+        <img src="media/images/main_page/yan.jpg" width="1706" height="1280" alt="Yan Shi standing by the water">
+      </figure>
+    </section>
 
-      <div id="filters" class="button-group">
-        <!-- <button class="button" data-filter="*">Show All</button> -->
-        <button class="button is-checked" data-filter=".publication">Research</button>
-        <!-- <button class="button" data-filter=".highlight">Honors</button> -->
-        <button class="button" data-filter=".talk">News</button>
-        <button class="button" data-filter=".misc">Services</button>
-      </div>
-
-      <div class="grid">
-
-        <!-- Publications -->
-        <div class="list-item publication" data-category="publication">
-  <a class="thumbnail"><img src="media/images/main_page/llm.jpg" alt="" /></a>
-  <div class="project-description">
-    <h3>Large Language Models and Their Applications in Roadway Safety and Mobility Enhancement: A Comprehensive Review</h3>
-    <p>
-      <i>M. M. Karim, <b>Y. Shi</b>, S. Zhang, B. Wang, M. Nasri, Y. Wang</i><br>
-      <i>Artificial Intelligence for Transportation, 2025</i><br>
-      
-      <a href="https://arxiv.org/abs/2506.06301" target="_blank">PDF</a> &nbsp;&nbsp;|&nbsp;&nbsp;
-    </p>
-  </div>
-</div>
-        <div class="list-item publication" data-category="publication">
-          <a class="thumbnail"><img src="media/images/main_page/clustergnn.png" alt="" /></a>
-          <div class="project-description">
-            <h3>ClusterGNN Cluster-Based Coarse-To-Fine Graph Neural Network for Efficient Feature Matching</h3>
-            <p>
-              <i><b>Yan Shi</b> Jun-Xiong Cai, Yoli Shavit, Tai-Jiang Mu, Wensen Feng, Kai Zhang</i><br>
-              <i>IEEE Conference on Computer Vision and Pattern Recognition 2022</i><br>
-              <a href="https://openaccess.thecvf.com/content/CVPR2022/papers/Shi_ClusterGNN_Cluster-Based_Coarse-To-Fine_Graph_Neural_Network_for_Efficient_Feature_Matching_CVPR_2022_paper.pdf" target="_blank">PDF</a>  
-              &nbsp;&nbsp;|&nbsp;&nbsp;
-            </p>
+    <section class="section" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Selected Publications</h2>
+      <ul class="papers">
+        <li class="paper">
+          <div>
+            <h3>DriveMind: Mind-Evolving Belief Tracking for Closed-Loop Autonomous Driving</h3>
+            <p class="authors"><strong>Yan Shi</strong>, Kehua Chen, Jiarui Qi, Yihong Tang, Haicheng Liao, Yinhai Wang</p>
+            <p class="venue">NeurIPS 2026 · Poster</p>
           </div>
-        </div>
-      
-        <div class="list-item publication" data-category="publication">
-          <a class="thumbnail"><img src="media/images/main_page/cluster2.png" alt="" /></a>
-          <div class="project-description">
-            <h3>Learning to match features with discriminative sparse graph neural network</h3>
-            <p>
-              <i><b>Yan Shi</b>, Jun-Xiong Cai, Mingyu Fan, Wensen Feng, Kai Zhang</i><br>
-              <i>Pattern Recognition 2024</i><br>
-              <a href="https://www.sciencedirect.com/science/article/abs/pii/S0031320324005351" target="_blank">PDF</a>
-              &nbsp;&nbsp;|&nbsp;&nbsp;
-            </p>
+          <div class="paper-links">
+            <a href="https://neurips.cc/virtual/2026/poster/155869">NeurIPS</a>
+            <a href="https://arxiv.org/abs/2610.32069">arXiv</a>
           </div>
-        </div>
+        </li>
+        <li class="paper">
+          <div>
+            <h3>The Agentic Edge: A Comprehensive Review of Agentic AI at the Edge in Intelligent Transportation Systems</h3>
+            <p class="authors"><strong>Yan Shi</strong>, Muhammad Monjurul Karim, Shucheng Zhang, Mehrdad Nasri, Bingzhang Wang, Yuang Zhang, Kehua Chen, Yinhai Wang</p>
+            <p class="venue">Transportation Research Today · 2026</p>
+          </div>
+          <div class="paper-links">
+            <a href="https://www.sciencedirect.com/science/article/pii/S3051360X26000399">Publisher</a>
+          </div>
+        </li>
+        <li class="paper">
+          <div>
+            <h3>Large Language Models and Their Applications in Roadway Safety and Mobility Enhancement: A Comprehensive Review</h3>
+            <p class="authors">M. M. Karim, <strong>Y. Shi</strong>, S. Zhang, B. Wang, M. Nasri, Y. Wang</p>
+            <p class="venue">Artificial Intelligence for Transportation · 2025</p>
+          </div>
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2506.06301">arXiv</a>
+          </div>
+        </li>
+        <li class="paper">
+          <div>
+            <h3>Learning to Match Features with Discriminative Sparse Graph Neural Network</h3>
+            <p class="authors"><strong>Yan Shi</strong>, Jun-Xiong Cai, Mingyu Fan, Wensen Feng, Kai Zhang</p>
+            <p class="venue">Pattern Recognition · 2024</p>
+          </div>
+          <div class="paper-links">
+            <a href="https://www.sciencedirect.com/science/article/abs/pii/S0031320324005351">Publisher</a>
+          </div>
+        </li>
+        <li class="paper">
+          <div>
+            <h3>ClusterGNN: Cluster-Based Coarse-to-Fine Graph Neural Network for Efficient Feature Matching</h3>
+            <p class="authors"><strong>Yan Shi</strong>, Jun-Xiong Cai, Yoli Shavit, Tai-Jiang Mu, Wensen Feng, Kai Zhang</p>
+            <p class="venue">CVPR · 2022</p>
+          </div>
+          <div class="paper-links">
+            <a href="https://openaccess.thecvf.com/content/CVPR2022/papers/Shi_ClusterGNN_Cluster-Based_Coarse-To-Fine_Graph_Neural_Network_for_Efficient_Feature_Matching_CVPR_2022_paper.pdf">PDF</a>
+          </div>
+        </li>
+      </ul>
+    </section>
 
-        
+    <section class="section" id="news" aria-labelledby="news-title">
+      <h2 id="news-title">News</h2>
+      <ul class="news">
+        <li><time datetime="2024">2024</time><span>Our feature matching paper was accepted by <em>Pattern Recognition</em>.</span></li>
+        <li><time datetime="2023">2023</time><span>I joined StarLab at the University of Washington.</span></li>
+        <li><time datetime="2023">2023</time><span>I completed my master’s degree at Tsinghua University.</span></li>
+      </ul>
+    </section>
 
+    <section class="section" id="service" aria-labelledby="service-title">
+      <h2 id="service-title">Service</h2>
+      <p class="service">Reviewer for IEEE TIP, IEEE T-IV, and TRB.</p>
+    </section>
+  </main>
 
-        
-         
-        <!-- honors -->
-       
-        <!-- Talks -->
-        <div class="list-item talk" data-category="talk">
-          <p class="date">2024</p> 1 paper has been accepted by Pattern Recognition</a>!
-        </div>
-       
-        <div class="list-item talk" data-category="talk">
-          <p class="date">2023</p> I'm glad to join StarLab at UW</a>.
-        </div>
-
-        <div class="list-item talk" data-category="talk">
-          <p class="date">2023</p>I have received my master's degree  from Tsinghua University.
-        </div>
-       
-
-        <!-- Services -->
-        <!-- <div class="list-item misc" data-category="misc">
-          <p class="date">2023</p>Reviewer, RAL
-        </div> -->
-
-        <!-- <div class="list-item misc" data-category="misc">
-          <p class="date">2019+</p>Reviewer, ICRA, IROS, RAL
-        </div> -->
-
-        <div class="list-item misc" data-category="misc">
-          <p class="date"></p>Reviewer, TIP, T-IV, TRB
-        </div>
-
-        
-
-      </div>
-      
-
-      <div id="footer">  
-      
-      Feel free to use this website's <a href="https://github.com/dengyh16code/dengyh16code.github.io">source code</a>. Inspired by <a href="https://andyzeng.github.io/">Andy's website</a>.
-      </div>
-
-    </div>
-
-    <script>
-
-      // Isotope grid.
-      var $grid = $('.grid').isotope({
-        itemSelector: '.list-item',
-        layoutMode: 'fitRows',
-        transitionDuration: 0,
-        stagger: 10,
-        initLayout: false,
-        getSortData: {
-          name: '.name',
-          symbol: '.symbol',
-          number: '.number parseInt',
-          category: '[data-category]',
-          weight: function( itemElem ) {
-            var weight = $( itemElem ).find('.weight').text();
-            return parseFloat( weight.replace( /[\(\)]/g, '') );
-          }
-        }
-      });
-
-      // Bind filter button click.
-      $('#filters').on( 'click', 'button', function() {
-        var filterValue = $( this ).attr('data-filter');
-        localStorage.setItem('filterValue', filterValue);
-        $grid.isotope({ filter: filterValue });
-      });
-
-      // Change is-checked class on buttons.
-      $('.button-group').each( function( i, buttonGroup ) {
-        var $buttonGroup = $( buttonGroup );
-        $buttonGroup.on( 'click', 'button', function() {
-          $buttonGroup.find('.is-checked').removeClass('is-checked');
-          $( this ).addClass('is-checked');
-        });
-      });
-
-      function update_isotope() {
-        // Retrieve cached button click.
-        var defaultFilterValue = localStorage.getItem('filterValue');
-        if (defaultFilterValue == null) {
-          defaultFilterValue = ".publication"
-        }
-        $grid.isotope({ filter: defaultFilterValue });
-        var buttons = document.getElementsByClassName("button");
-        for (var currButton of buttons) {
-          if (currButton.getAttribute('data-filter') == defaultFilterValue) {
-            currButton.classList.add('is-checked');
-          } else {
-            currButton.classList.remove('is-checked');
-          }
-        }
-      }
-
-      document.getElementById("toggleLink").addEventListener("click", function(event) {
-      event.preventDefault(); // Prevent the default anchor link behavior
-      var audioPlayer = document.getElementById("myAudioPlayer");
-      audioPlayer.style.display = audioPlayer.style.display === "none" ? "block" : "none";
-      });
-
-
-
-      update_isotope();
-
-    </script>
-  </body>
+  <footer class="wrap">
+    <span>Yan Shi</span>
+    <span><a href="https://github.com/shiyannacl/shiyannacl.github.io">Website source</a> · Inspired by <a href="https://andyzeng.github.io/">Andy Zeng</a></span>
+  </footer>
+</body>
 </html>
